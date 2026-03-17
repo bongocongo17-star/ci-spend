@@ -1,0 +1,18 @@
+# Example: Add this to your own repo to audit CI spend on every PR
+name: CI Spend Audit
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Audit CI spend
+        uses: bongocongo17-star/ci-spend@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          post-comment: 'true'
+          limit: '50'
+          # budget: '100'  # uncomment to fail if estimated spend > $100

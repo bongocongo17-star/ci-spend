@@ -1,0 +1,41 @@
+name: 'ci-spend'
+description: 'Audit GitHub Actions costs and comment on PRs with estimated CI spend'
+author: 'bongocongo17-star'
+
+branding:
+  icon: 'dollar-sign'
+  color: 'yellow'
+
+inputs:
+  github-token:
+    description: 'GitHub token with actions:read permission'
+    required: true
+    default: ${{ github.token }}
+  repo:
+    description: 'Repository in owner/repo format (defaults to current repo)'
+    required: false
+    default: ${{ github.repository }}
+  limit:
+    description: 'Number of recent runs to analyze'
+    required: false
+    default: '50'
+  budget:
+    description: 'Fail the action if estimated cost exceeds this USD amount'
+    required: false
+    default: ''
+  post-comment:
+    description: 'Post a cost summary comment on PRs'
+    required: false
+    default: 'true'
+
+outputs:
+  total-cost:
+    description: 'Total estimated cost in USD'
+  total-minutes:
+    description: 'Total minutes consumed'
+  over-budget:
+    description: 'Whether the budget threshold was exceeded'
+
+runs:
+  using: 'node20'
+  main: 'action/index.js'

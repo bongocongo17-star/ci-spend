@@ -1,0 +1,37 @@
+{
+  "name": "ci-spend",
+  "version": "1.0.0",
+  "description": "GitHub Actions cost auditor — see exactly what each workflow, job, and PR costs you",
+  "main": "src/index.js",
+  "bin": {
+    "ci-spend": "./bin/ci-spend.js"
+  },
+  "scripts": {
+    "start": "node bin/ci-spend.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "github-actions",
+    "ci",
+    "cost",
+    "audit",
+    "devops",
+    "billing"
+  ],
+  "author": "bongocongo17-star",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bongocongo17-star/ci-spend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bongocongo17-star/ci-spend/issues"
+  },
+  "homepage": "https://github.com/bongocongo17-star/ci-spend#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0"
+  }
+}
